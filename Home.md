@@ -16,3 +16,25 @@ DTC与三菱PLC通信，是通过调用三菱MX component4的dll库完成的，�
 
 
 
+
+# 一些可能出现的异常：
+1.win10使用VS2022时，打开工程Form2，会出现white error screen。
+![image](https://github.com/Dream-Tang/DataTransceiverCenter/assets/24229806/2941024b-69b6-4a68-b355-0ee57c5d12d8)
+  
+**_原因是使用了MX_4的组件，组件是32位的，而VS2022开始，将不再支持32位的组件，所以会产生错误，但是此错误只影响UI设计器，编译后的程序不受影响。使用推荐使用VS2019打开本工程。_**  
+**_MX_5支持64位和32位，但MX_5的安装必须win10以上的系统，win7无法安装MX_5，已安装MX_5的，则不需再安装MX_4，MX_5包含有MX_4的组件。_**  
+回复原文：
+`Visual Studio 2022 and WinForms 32-bit .NET Framework components`
+`Visual Studio 2022 is the first Visual Studio that runs as a 64-bit application. We received lots of requests to make this change and now you can open, edit, run, and debug the biggest and most complex solutions without running out of memory. This switch required fundamental architectural changes and there were some scenarios related to .NET Framework 32-bit components that we could not make work in Windows Forms designer.`
+
+`In order to support .NET Core 3.1 and above we had to create an out of process designer. For .NET Framework, the designer remained in-process. The reason for that decision was to minimize breaking changes for 3-rd party controls that interact with Visual Studio. Since Visual Studio is now 64-bit, the .NET Framework-based designer now also runs in 64-bit, which means 32-bit code cannot be loaded at design time any longer. At the same time, to load controls for .NET Core, we created a new designer that runs out of process. Since that process can run as either a 32-bit or 64-bit process, it can be used with 32-bit controls . . So, for .NET 6, .NET 5, and .NET Core applications you have full designer support . But if you have a .NET Framework application that is referencing a 32-bit component, this component cannot be loaded in Visual Studio 2022 Windows Forms designer, and you will see a white error screen instead. This will not affect your end users, as your application will run just fine, it only affects the designer experience inside of Visual Studio.`
+
+`In the future, we plan to add support for .NET Framework projects to the out of process designer. Once that support is available, it will be possible to load forms that have 32-bit specific dependencies in the designer.`
+
+`Meanwhile there are a few ways to make your Forms show in the designer:`
+
+`You can simply keep using Visual Studio 2019 for forms that have references to 32-bit components until we add support for .NET Framework projects to the out of process designer.`
+`If you are an author of the component you are using, rebuild it for ‘x64’ for native components or ‘Any CPU’ for managed code. For managed code, the procedure should be very straight forward.`
+`If a 32-bit component cannot be rebuilt, you can create a “design” configuration of the project, which targets 64-bits and where the 32-bit component is replaced with a 64-bit placeholder. This particular component will not be available at design time but the rest of the UI will be.`
+`If you are using a third-party component, reach out to the author and ask them to provide an ‘x64’ or ‘Any CPU’-version of it.`
+`For some cases, such as Visual Basic 6, producing 64-bit is not an option because they are legacy controls that don’t have an implementation on 64-bit CPU. We would suggest finding a .NET substitute for the component that provides similar functionality.`
