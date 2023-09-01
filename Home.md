@@ -2,7 +2,7 @@
 # 1.运行环境的安装：  
 DTC与三菱PLC通信，是通过调用三菱MX component4的dll库完成的，因此MX component4是必要的运行条件。  
 * MX component4在三菱官网下载，安装序列号：117-570766844（测试可用）  
-* win10新系统安装时，先安装EnvMEL文件夹中的setup，然后安装MX component下的setup。
+* win10系统新安装时（无.net3.5环境），先安装EnvMEL文件夹中的setup，然后安装MX component下的setup。
 # 2.运行方式：  
 1.MX component安装好之后，打开communicommunication setup utility  
 ![image](https://github.com/Dream-Tang/DataTransceiverCenter/assets/24229806/4b0d2870-9654-472d-8bb2-c9fea99d95f4)  
@@ -21,7 +21,7 @@ DTC与三菱PLC通信，是通过调用三菱MX component4的dll库完成的，�
 1.win10使用VS2022时，打开工程Form2，会出现white error screen。
 ![image](https://github.com/Dream-Tang/DataTransceiverCenter/assets/24229806/2941024b-69b6-4a68-b355-0ee57c5d12d8)
   
-**_原因是使用了MX_4的组件，组件是32位的，而VS2022开始，将不再支持32位的组件，所以会产生错误，但是此错误只影响UI设计器，编译后的程序不受影响。使用推荐使用VS2019打开本工程。_**  
+**_原因是使用了MX_4的组件，组件是32位的，而VS2022开始，将不再支持32位的组件，所以会产生错误，但是此错误只影响UI设计器，编译后的程序不受影响。推荐使用VS2019打开本工程。_**  
 **_MX_5支持64位和32位，但MX_5的安装必须win10以上的系统，win7无法安装MX_5，已安装MX_5的，则不需再安装MX_4，MX_5包含有MX_4的组件。_**  
 回复原文：
 `Visual Studio 2022 and WinForms 32-bit .NET Framework components`
